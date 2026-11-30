@@ -68,8 +68,11 @@ if [ "$LIST" = 1 ]; then
 fi
 
 # 1. The files: clone, or update a clone we made before. A folder this script is run from counts as the source.
-SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ -f "$SRC/SKILL.md" ] && [ -f "$SRC/scripts/fetch_chain.py" ] && [ "$SRC" != "$DIR" ] && [ ! -e "$DIR" ]; then
+SRC=""
+if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+	SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+if [ -n "$SRC" ] && [ -f "$SRC/SKILL.md" ] && [ -f "$SRC/scripts/fetch_chain.py" ] && [ "$SRC" != "$DIR" ] && [ ! -e "$DIR" ]; then
 	mkdir -p "$(dirname "$DIR")"
 	ln -s "$SRC" "$DIR"
 	echo "linked  $DIR -> $SRC"
